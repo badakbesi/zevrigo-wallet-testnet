@@ -5,6 +5,7 @@ import { decodeQr, scanSize } from './scan';
 import { readPayment } from './uri';
 
 const W5 = 'rzvrg1qtfhjsfflxh307x4skzrt3jrlwvg4jes32ljmut9fsxyrd939mseq59qlxg';
+const W10 = 'tzvrg1qtfhjsfflxh307x4skzrt3jrlwvg4jes32ljmut9fsxyrd939mseq4f4dkt';
 
 /** Gambar RGBA kode QR seperti di layar Terima: `scale` piksel per modul, tepi `margin` modul. */
 function render(text: string, invert = false, scale = 4, margin = 4) {
@@ -30,13 +31,13 @@ function render(text: string, invert = false, scale = 4, margin = 4) {
 
 describe('pembaca kode QR', () => {
   test('membaca URI pembayaran dari layar Terima dan alamat polos', () => {
-    const uri = paymentUri(W5, '0.25');
+    const uri = paymentUri(W10, '0.25');
     const image = render(uri);
     const text = decodeQr(image.data, image.width, image.height);
     expect(text).toBe(uri);
-    expect(readPayment(text ?? '', 'regtest')).toEqual({ ok: true, uri: true, address: W5, amount: '0.25' });
-    const plain = render(W5);
-    expect(decodeQr(plain.data, plain.width, plain.height)).toBe(W5);
+    expect(readPayment(text ?? '', 'testnet')).toEqual({ ok: true, uri: true, address: W10, amount: '0.25' });
+    const plain = render(W10);
+    expect(decodeQr(plain.data, plain.width, plain.height)).toBe(W10);
   });
 
   test('membaca kode terang di atas gelap', () => {

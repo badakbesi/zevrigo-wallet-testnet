@@ -7,7 +7,7 @@
 import type { WalletNetwork } from './address';
 
 export const EXPLORER_URLS: Partial<Record<WalletNetwork, string>> = {
-  regtest: 'https://demo-explorer.zevrigo.online',
+  // Testnet belum punya explorer publik; entri akan ditambahkan saat explorer testnet diluncurkan.
 };
 
 const TXID = /^[0-9a-f]{64}$/;

@@ -23,7 +23,7 @@ export function Offline() {
             {shown ? shown.text : ''} {t.offlineBody}
           </div>
           <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
-            {rpcUrl()} · {network === 'regtest' ? t.offlineDemo : t.offlineCommand}
+            {rpcUrl()} · {t.offlineCommand}
           </div>
           {shown?.detail && (
             <div className="flex items-start gap-2 pt-1">
