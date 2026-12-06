@@ -15,7 +15,6 @@ import { Receive } from './components/Receive';
 import { Send } from './components/Send';
 import { Settings } from './components/Settings';
 import { ShownErrorBox } from './components/ui';
-import { NETWORKS } from './lib/address';
 import { shownError } from './lib/errors';
 import { TEXT } from './lib/i18n';
 import { lockAfterHidden } from './lib/lock';
@@ -25,7 +24,7 @@ const REFRESH_MS = 20_000;
 
 export default function App() {
   const state = useWallet();
-  const { language, theme, network, tab, info, infoError, connection, chain, setTab, setNetwork, setLanguage, setTheme } =
+  const { language, theme, network, tab, info, infoError, connection, chain, setTab, setLanguage, setTheme } =
     state;
   const t = TEXT[language];
   const isLocked = Boolean(info?.exists) && state.lockApp && state.locked;
@@ -164,23 +163,13 @@ export default function App() {
                 <span className="hidden sm:inline">{t.lockNow}</span>
               </button>
             )}
+            {/* Dipisah 1 Des 2026: aplikasi ini TERKUNCI ke testnet saja, switcher jaringan dihapus. */}
             <div
-              role="group"
+              role="status"
               aria-label={t.networkLabel}
-              className="inline-flex p-0.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800"
+              className="inline-flex items-center px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-rose-600 dark:text-rose-400"
             >
-              {NETWORKS.map((net) => (
-                <button
-                  key={net}
-                  type="button"
-                  onClick={() => void setNetwork(net)}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
-                    network === net ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {net === 'testnet' ? t.networkTestnet : t.networkRegtest}
-                </button>
-              ))}
+              {t.networkTestnet}
             </div>
             <button
               type="button"
@@ -202,15 +191,14 @@ export default function App() {
         </div>
       </div>
 
-      {network === 'regtest' && (
-        <div
-          data-testid="demo-banner"
-          role="note"
-          className="bg-amber-500/15 border-b border-amber-500/40 px-4 md:px-6 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300"
-        >
-          <div className="max-w-6xl mx-auto">{t.demoBanner}</div>
-        </div>
-      )}
+      {/* Pita informasi testnet */}
+      <div
+        data-testid="demo-banner"
+        role="note"
+        className="bg-rose-500/15 border-b border-rose-500/40 px-4 md:px-6 py-2.5 text-xs font-medium text-rose-800 dark:text-rose-300"
+      >
+        <div className="max-w-6xl mx-auto">{t.testnetBanner}</div>
+      </div>
 
       <main className={`flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8 ${showNav ? 'pb-24 md:pb-8' : ''}`}>
         {body}

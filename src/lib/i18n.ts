@@ -39,6 +39,7 @@ const id = {
   offlineCommand: 'Contoh: zevrigo-node --testnet',
   offlineDemo: 'Gerbang demo mungkin sedang mati (jaringan demo berjalan di satu komputer). Coba lagi nanti, atau pakai node sendiri, misalnya zevrigo-node --regtest dan http://127.0.0.1:28801.',
   demoBanner: 'REGTEST · jaringan demo untuk belajar · koin demo tidak bernilai, tidak bisa dijual, dan bisa hilang saat jaringan di-reset',
+  testnetBanner: 'TESTNET · jaringan pengujian ketahanan dan keamanan, bukan latihan santai · G terkunci NUMS · koin tidak bernilai secara resmi',
   demoPrivacy: 'Bawaan regtest adalah gerbang demo publik. Gerbang melihat alamat yang dicek wallet ini dan meneruskan transaksi yang sudah ditandatangani di komputer ini; frasa, password, dan kunci rahasia tidak pernah dikirim. Untuk memakai node sendiri, ganti alamat di atas.',
   // Wallet baru / pulihkan
   onboardingTitle: 'Siapkan wallet',
@@ -282,6 +283,7 @@ const en: Dict = {
   offlineCommand: 'Example: zevrigo-node --testnet',
   offlineDemo: 'The demo gateway may be down (the demo network runs on a single computer). Try again later, or use your own node, for example zevrigo-node --regtest and http://127.0.0.1:28801.',
   demoBanner: 'REGTEST · demo network for learning · demo coins have no value, cannot be sold, and may disappear when the network is reset',
+  testnetBanner: 'TESTNET · resilience and security testing network, not casual practice · G is NUMS-locked · coins carry no official value',
   demoPrivacy: 'The regtest default is the public demo gateway. The gateway sees which addresses this wallet checks and forwards transactions already signed on this computer; the phrase, password, and secret keys are never sent. To use your own node, change the address above.',
   onboardingTitle: 'Set up a wallet',
   onboardingSubtitle: 'There is no wallet for this network on this computer yet. Create a new wallet or restore one from a phrase.',
