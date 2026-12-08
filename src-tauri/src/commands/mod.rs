@@ -13,8 +13,8 @@ use tauri_plugin_opener::OpenerExt as _;
 use zeroize::Zeroizing;
 use zevrigo_cli::{
     Balance, Cli, CliError, Expected, History, HistoryEntry, Preview, Protection, Sent, Spend,
-    WalletFileError, check_new_password, default_rpc_url, history_path, load_network, network_name,
-    next_address, os_random, show_phrase, wallet_path, wallet_restore,
+    WalletFileError, check_new_password, history_path, load_network, network_name, next_address,
+    os_random, show_phrase, wallet_path, wallet_restore,
 };
 use zevrigo_primitives::{Amount, Network, OutputKind};
 use zevrigo_wallet_core::{
@@ -25,11 +25,17 @@ use zevrigo_wallet_core::{
 /// Variabel lingkungan untuk memilih folder data wallet (misalnya folder yang sama dengan `--datadir` CLI).
 pub const DATADIR_ENV: &str = "ZEVRIGO_WALLET_DATADIR";
 
-/// Alamat node bawaan wallet (testnet-only, dipisah 1 Des 2026): node di komputer sendiri, alamat bawaan CLI
-/// ([`default_rpc_url`]). Pengguna bisa menggantinya di Pengaturan.
+/// Gerbang RPC publik testnet (zevrigo-testnet-service mode rpc di VPS demo, lewat tunnel Cloudflare `zevrigo-testnet`):
+/// hanya metode aman yang diteruskan (get_chain_info, get_block_hash, get_block, get_mempool, scan_utxos, scan_mempool,
+/// send_raw_transaction) -- cukup untuk semua fitur wallet. Pola sama dengan `DEMO_RPC_URL` wallet regtest.
+pub const TESTNET_RPC_URL: &str = "https://testnet-gerbang-rpc.zevrigo.online";
+
+/// Alamat node bawaan wallet (testnet-only, dipisah 1 Des 2026; 8 Des 2026 keputusan pencipta): gerbang RPC publik
+/// [`TESTNET_RPC_URL`], agar wallet yang baru dipasang langsung tersambung tanpa node sendiri. Node di komputer sendiri
+/// ([`zevrigo_cli::default_rpc_url`], `http://127.0.0.1:18801`) tetap bisa dipilih di Pengaturan.
 #[must_use]
-pub fn wallet_default_rpc_url(network: Network) -> String {
-    default_rpc_url(network)
+pub fn wallet_default_rpc_url(_network: Network) -> String {
+    TESTNET_RPC_URL.to_owned()
 }
 
 /// Folder data wallet. File wallet per jaringan ada di `<datadir>/<jaringan>/wallet.json`.

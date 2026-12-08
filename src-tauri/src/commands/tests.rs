@@ -219,7 +219,7 @@ fn restores_wallet_and_keeps_last_receive_address() {
     assert!(!info.exists);
     assert_eq!(
         info.default_rpc_url,
-        zevrigo_cli::default_rpc_url(Network::Regtest)
+        "https://testnet-gerbang-rpc.zevrigo.online"
     );
     assert!(info.path.ends_with("wallet.json"));
 
@@ -481,14 +481,20 @@ fn explorer_link_only_for_testnet_and_lowercase_hex_txid() {
 }
 
 #[test]
-fn default_rpc_url_is_always_local_node_now_app_is_testnet_only() {
+fn default_rpc_url_is_public_testnet_gateway() {
+    // 8 Des 2026 (keputusan pencipta): bawaan gerbang publik testnet, bukan node lokal, agar wallet baru langsung
+    // tersambung. Node lokal (bawaan CLI) tetap bisa dipilih di Pengaturan.
     assert_eq!(
         wallet_default_rpc_url(Network::Testnet),
-        zevrigo_cli::default_rpc_url(Network::Testnet)
+        "https://testnet-gerbang-rpc.zevrigo.online"
     );
     assert_eq!(
         wallet_default_rpc_url(Network::Testnet),
-        "http://127.0.0.1:18801"
+        super::TESTNET_RPC_URL
+    );
+    assert_ne!(
+        wallet_default_rpc_url(Network::Testnet),
+        zevrigo_cli::default_rpc_url(Network::Testnet)
     );
 }
 
