@@ -33,8 +33,8 @@ interface Settings {
 }
 
 const SETTINGS_KEY = 'zevrigo-wallet-settings-v1';
-// Bawaan regtest: jaringan demo publik (DEC-34, TSK-M61). Testnet publik belum diluncurkan.
-const DEFAULT_SETTINGS: Settings = { network: 'regtest', rpcUrls: {}, language: 'id', theme: 'dark', lockApp: true };
+// Dipisah 1 Des 2026: varian TESTNET, terkunci (WalletNetwork hanya 'testnet', lihat lib/address.ts).
+const DEFAULT_SETTINGS: Settings = { network: 'testnet', rpcUrls: {}, language: 'id', theme: 'dark', lockApp: true };
 
 function loadSettings(): Settings {
   try {

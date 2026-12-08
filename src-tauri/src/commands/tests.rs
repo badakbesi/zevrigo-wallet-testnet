@@ -10,11 +10,10 @@ use zevrigo_rpc::Hex32;
 use zevrigo_wallet_core::{Mnemonic, SendError};
 
 use super::{
-    AddressList, AddressView, BalanceView, CommandError, DEMO_EXPLORER_URL, DEMO_RPC_URL,
-    HistoryView, MAX_LISTED_ADDRESSES, PreviewView, check_fee_rate, delete_in, error_code,
-    explorer_tx_url, list_addresses_in, new_address_in, new_phrase_words, parse_network,
-    parse_quanta, parse_spend, receive_address_in, restore_in, reveal_in, unlock_in,
-    wallet_default_rpc_url, wallet_info_in,
+    AddressList, AddressView, BalanceView, CommandError, HistoryView, MAX_LISTED_ADDRESSES,
+    PreviewView, TESTNET_EXPLORER_URL, check_fee_rate, delete_in, error_code, explorer_tx_url,
+    list_addresses_in, new_address_in, new_phrase_words, parse_network, parse_quanta, parse_spend,
+    receive_address_in, restore_in, reveal_in, unlock_in, wallet_default_rpc_url, wallet_info_in,
 };
 
 const W1: &str = concat!(
@@ -36,10 +35,9 @@ fn code<T>(result: Result<T, CommandError>) -> Option<&'static str> {
 }
 
 #[test]
-fn parses_only_testnet_and_regtest() {
+fn parses_only_testnet() {
     assert_eq!(parse_network("testnet"), Ok(Network::Testnet));
-    assert_eq!(parse_network("regtest"), Ok(Network::Regtest));
-    for name in ["mainnet", "Testnet", "", "regtest "] {
+    for name in ["mainnet", "regtest", "Testnet", "", "testnet "] {
         assert_eq!(code(parse_network(name)), Some("network"), "{name:?}");
     }
 }
@@ -219,7 +217,10 @@ fn restores_wallet_and_keeps_last_receive_address() {
     let datadir = temp_datadir("pulih");
     let info = wallet_info_in(&datadir, Network::Regtest);
     assert!(!info.exists);
-    assert_eq!(info.default_rpc_url, DEMO_RPC_URL);
+    assert_eq!(
+        info.default_rpc_url,
+        zevrigo_cli::default_rpc_url(Network::Regtest)
+    );
     assert!(info.path.ends_with("wallet.json"));
 
     assert_eq!(
@@ -444,17 +445,20 @@ fn deletes_wallet_only_with_password_then_restores_again() {
 }
 
 #[test]
-fn explorer_link_only_for_regtest_and_lowercase_hex_txid() {
+fn explorer_link_only_for_testnet_and_lowercase_hex_txid() {
     let txid = "ab".repeat(32);
-    assert_eq!(DEMO_EXPLORER_URL, "https://demo-explorer.zevrigo.online");
     assert_eq!(
-        explorer_tx_url(Network::Regtest, &txid),
+        TESTNET_EXPLORER_URL,
+        "https://testnet-explorer.zevrigo.online"
+    );
+    assert_eq!(
+        explorer_tx_url(Network::Testnet, &txid),
         Ok(format!(
-            "https://demo-explorer.zevrigo.online/tx/?id={txid}"
+            "https://testnet-explorer.zevrigo.online/tx/?id={txid}"
         ))
     );
     assert_eq!(
-        code(explorer_tx_url(Network::Testnet, &txid)),
+        code(explorer_tx_url(Network::Regtest, &txid)),
         Some("no_explorer")
     );
     let bad = [
@@ -469,7 +473,7 @@ fn explorer_link_only_for_regtest_and_lowercase_hex_txid() {
     ];
     for text in bad {
         assert_eq!(
-            code(explorer_tx_url(Network::Regtest, &text)),
+            code(explorer_tx_url(Network::Testnet, &text)),
             Some("bad_txid"),
             "{text:?}"
         );
@@ -477,9 +481,7 @@ fn explorer_link_only_for_regtest_and_lowercase_hex_txid() {
 }
 
 #[test]
-fn regtest_defaults_to_demo_gateway_and_testnet_to_local_node() {
-    assert_eq!(DEMO_RPC_URL, "https://demo-gerbang-rpc.zevrigo.online");
-    assert_eq!(wallet_default_rpc_url(Network::Regtest), DEMO_RPC_URL);
+fn default_rpc_url_is_always_local_node_now_app_is_testnet_only() {
     assert_eq!(
         wallet_default_rpc_url(Network::Testnet),
         zevrigo_cli::default_rpc_url(Network::Testnet)

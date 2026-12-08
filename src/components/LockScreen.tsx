@@ -12,7 +12,7 @@ import { useWallet } from '../store';
 import { Card, ShownErrorBox, inputClass, primaryButton } from './ui';
 
 export function LockScreen() {
-  const { language, network, unlock } = useWallet();
+  const { language, unlock } = useWallet();
   const t = TEXT[language];
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -42,7 +42,7 @@ export function LockScreen() {
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t.lockTitle}</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              {network === 'testnet' ? t.networkTestnet : t.networkRegtest}
+              {t.networkTestnet}
             </p>
           </div>
         </div>

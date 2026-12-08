@@ -4,7 +4,7 @@
 //! wallet (file wallet terenkripsi, alamat dan daftar alamat, saldo, riwayat, pratinjau dan kirim, kunci aplikasi, lihat
 //! frasa, hapus wallet) memakai pustaka MOD-12 `zevrigo-cli`,
 //! sehingga file wallet sama dengan CLI (`<folder data>/<jaringan>/wallet.json`). Jumlah koin melewati IPC sebagai teks
-//! angka quanta, tidak pernah sebagai bilangan pecahan. Hanya testnet dan regtest.
+//! angka quanta, tidak pernah sebagai bilangan pecahan. Aplikasi ini terkunci ke testnet saja (dipisah 1 Des 2026).
 //!
 //! - Desktop: program `zevrigo-wallet` (`main.rs`) memanggil [`try_run`]. Folder data dari `ZEVRIGO_WALLET_DATADIR`,
 //!   atau bawaan `%APPDATA%\Zevrigo` (Windows) dan `~/.zevrigo` (sistem lain).

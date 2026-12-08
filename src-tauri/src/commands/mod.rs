@@ -25,18 +25,11 @@ use zevrigo_wallet_core::{
 /// Variabel lingkungan untuk memilih folder data wallet (misalnya folder yang sama dengan `--datadir` CLI).
 pub const DATADIR_ENV: &str = "ZEVRIGO_WALLET_DATADIR";
 
-/// Gerbang RPC publik jaringan demo regtest (DEC-34, TSK-M53): alamat node bawaan wallet untuk regtest (TSK-M61). Sejak
-/// 0.3.2 host domain resmi `zevrigo.online` (DEC-42).
-pub const DEMO_RPC_URL: &str = "https://demo-gerbang-rpc.zevrigo.online";
-
-/// Alamat node bawaan wallet: regtest memakai gerbang demo publik [`DEMO_RPC_URL`], jaringan lain node di komputer sendiri
-/// (alamat bawaan CLI). Pengguna bisa menggantinya di Pengaturan.
+/// Alamat node bawaan wallet (testnet-only, dipisah 1 Des 2026): node di komputer sendiri, alamat bawaan CLI
+/// ([`default_rpc_url`]). Pengguna bisa menggantinya di Pengaturan.
 #[must_use]
 pub fn wallet_default_rpc_url(network: Network) -> String {
-    match network {
-        Network::Regtest => DEMO_RPC_URL.to_owned(),
-        Network::Testnet | Network::Mainnet => default_rpc_url(network),
-    }
+    default_rpc_url(network)
 }
 
 /// Folder data wallet. File wallet per jaringan ada di `<datadir>/<jaringan>/wallet.json`.
@@ -131,18 +124,17 @@ pub fn error_code(error: &CliError) -> &'static str {
     }
 }
 
-/// Jaringan dari nama antarmuka: hanya `testnet` dan `regtest`.
+/// Jaringan dari nama antarmuka: hanya `testnet` (aplikasi ini terkunci testnet, dipisah 1 Des 2026).
 ///
 /// # Errors
 ///
-/// Kode `network` untuk nama lain.
+/// Kode `network` untuk nama lain (termasuk `regtest`/`mainnet`).
 pub fn parse_network(name: &str) -> Result<Network, CommandError> {
     match name {
         "testnet" => Ok(Network::Testnet),
-        "regtest" => Ok(Network::Regtest),
         _ => Err(CommandError::new(
             "network",
-            format!("jaringan tidak dikenal: {name} (pilih testnet atau regtest)"),
+            format!("jaringan tidak dikenal: {name} (aplikasi ini hanya untuk testnet)"),
         )),
     }
 }
@@ -458,17 +450,18 @@ pub fn new_address_in(datadir: &Path, network: Network) -> Result<String, Comman
     Ok(next_address(network, datadir, "")?)
 }
 
-/// Explorer resmi jaringan demo regtest (`SUMBER_RESMI.md` repo inti, DEC-42). Testnet belum punya explorer publik.
-pub const DEMO_EXPLORER_URL: &str = "https://demo-explorer.zevrigo.online";
+/// Explorer resmi testnet (`SUMBER_RESMI.md` repo inti, DEC-42). Jaringan selain testnet (mainnet) belum punya
+/// explorer publik.
+pub const TESTNET_EXPLORER_URL: &str = "https://testnet-explorer.zevrigo.online";
 
-/// Tautan halaman transaksi `txid` di explorer resmi jaringan `network` (RENCANA_T9 F5): hanya regtest, dan hanya txid 64
+/// Tautan halaman transaksi `txid` di explorer resmi jaringan `network` (RENCANA_T9 F5): hanya testnet, dan hanya txid 64
 /// huruf hex kecil, jadi tautan tidak bisa dibelokkan ke alamat lain.
 ///
 /// # Errors
 ///
 /// `no_explorer` untuk jaringan tanpa explorer publik, `bad_txid` untuk txid yang tidak sah.
 pub fn explorer_tx_url(network: Network, txid: &str) -> Result<String, CommandError> {
-    if !matches!(network, Network::Regtest) {
+    if !matches!(network, Network::Testnet) {
         return Err(CommandError::new(
             "no_explorer",
             format!(
@@ -487,7 +480,7 @@ pub fn explorer_tx_url(network: Network, txid: &str) -> Result<String, CommandEr
             "txid harus 64 huruf hex kecil",
         ));
     }
-    Ok(format!("{DEMO_EXPLORER_URL}/tx/?id={txid}"))
+    Ok(format!("{TESTNET_EXPLORER_URL}/tx/?id={txid}"))
 }
 
 /// Paling banyak alamat penerimaan (yang terbaru) yang dikirim [`list_addresses_in`] ke antarmuka.

@@ -4,13 +4,14 @@
  * atau 1, bit sisa nol. Wallet di Rust tetap memeriksa ulang sebelum menyusun transaksi.
  */
 
-export type WalletNetwork = 'testnet' | 'regtest';
+// Dipisah 1 Des 2026 malam (pencipta: "semua akan kita buat terpisah"): aplikasi ini TERKUNCI ke testnet saja.
+// Varian regtest: zevrigo_lab/regtest/zevrigo-wallet-regtest/. Varian mainnet: zevrigo_lab/mainet/zevrigo-wallet-mainet/.
+export type WalletNetwork = 'testnet';
 
-export const NETWORKS: readonly WalletNetwork[] = ['testnet', 'regtest'];
+export const NETWORKS: readonly WalletNetwork[] = ['testnet'];
 
 export const NETWORK_HRP: Record<WalletNetwork, string> = {
   testnet: 'tzvrg',
-  regtest: 'rzvrg',
 };
 
 const KNOWN_HRP: Record<string, string> = {

@@ -130,7 +130,7 @@ export function Settings() {
           <div className="flex items-center gap-2">
             <Server className="w-4 h-4 text-emerald-500" />
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {t.nodeTitle} · {network === 'testnet' ? t.networkTestnet : t.networkRegtest}
+              {t.nodeTitle} · {t.networkTestnet}
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -153,11 +153,9 @@ export function Settings() {
               {t.nodeReset}
             </button>
           )}
-          {network === 'regtest' && (
-            <p data-testid="demo-privacy" className="text-xs text-amber-700 dark:text-amber-300">
-              {t.demoPrivacy}
-            </p>
-          )}
+          {/* Dipisah 1 Des 2026: catatan privasi gerbang demo (demoPrivacy) khusus regtest dihapus di varian
+              testnet ini -- belum ada teks privasi testnet sendiri (ai_advisory_hub/TUJUAN_PEMISAHAN_JARINGAN.md).
+              `network` tetap dipakai di atas (judul node) jadi destructure tidak dihapus. */}
         </Card>
 
         <Card className="space-y-5">

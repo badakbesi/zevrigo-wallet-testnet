@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 license.workspace = true
-description = "Wallet Zevrigo Coin (MOD-15) untuk desktop dan Android: Tauri 2 di atas pustaka zevrigo-cli"
+description = "Wallet Zevrigo Coin TESTNET (MOD-15) untuk desktop dan Android: Tauri 2 di atas pustaka zevrigo-cli, terkunci ke testnet (dipisah 1 Des 2026)"
 
 # TSK-M58: pustaka untuk Android (Tauri mobile memuat cdylib lewat JNI; staticlib untuk iOS nanti), program desktop memanggil
 # pustaka yang sama. Nama berbeda dari program agar berkas hasil build tidak bentrok di Windows.
