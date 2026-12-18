@@ -32,7 +32,7 @@ jobs:
       contents: write
     env:
       CI: "true"
-      ZEVRIGO_CORE_REF: 089ba154fed9fcf89b88d6e6f56cf6d07fa4f619
+      ZEVRIGO_CORE_REF: bc6c0d807ca895295a9deaa179c3daada37ef7a0
     defaults:
       run:
         working-directory: zevrigo-wallet
@@ -93,7 +93,7 @@ jobs:
           $exe = Get-ChildItem -Path target/release/bundle/nsis -Filter '*-setup.exe' | Select-Object -First 1
           if (-not $exe) { Write-Error 'installer tidak ditemukan'; exit 1 }
           New-Item -ItemType Directory -Force -Path rilis | Out-Null
-          $nama = "zevrigo-wallet-$versi-x64-setup.exe"
+          $nama = "zevrigo-wallet-testnet-$versi-x64-setup.exe"
           Copy-Item $exe.FullName (Join-Path rilis $nama)
           $sha = (Get-FileHash -Algorithm SHA256 (Join-Path rilis $nama)).Hash.ToLower()
           "$sha  $nama" | Out-File -Encoding ascii -NoNewline rilis/SHA256SUMS.txt
@@ -124,6 +124,6 @@ jobs:
           $catatan = $catatan.Replace('{{SHA256}}', '${{ steps.berkas.outputs.sha }}')
           $catatan | Out-File -Encoding utf8 rilis/catatan.md
           gh release create $env:GITHUB_REF_NAME --draft --prerelease --verify-tag `
-            --title "Zevrigo Wallet ${{ steps.versi.outputs.versi }} (demo regtest)" `
+            --title "Zevrigo Wallet Testnet ${{ steps.versi.outputs.versi }}" `
             --notes-file rilis/catatan.md `
             "rilis/${{ steps.berkas.outputs.nama }}" rilis/SHA256SUMS.txt

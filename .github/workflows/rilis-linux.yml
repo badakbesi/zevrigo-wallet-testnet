@@ -43,7 +43,7 @@ jobs:
           [[ "$TAG" =~ ^wallet-v[0-9]+[.][0-9]+[.][0-9]+$ ]] || { echo "tag tidak sah: $TAG"; exit 1; }
           [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = false ] || { echo "rilis $TAG belum terbit"; exit 1; }
           VERSI=${TAG#wallet-v}
-          NAMA="zevrigo-wallet-$VERSI-x86_64.AppImage"
+          NAMA="zevrigo-wallet-testnet-$VERSI-x86_64.AppImage"
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qxF "$NAMA"; then
             echo "$NAMA sudah ada di rilis $TAG; tidak ditimpa"; exit 1
           fi

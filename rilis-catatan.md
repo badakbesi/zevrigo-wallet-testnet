@@ -1,7 +1,7 @@
-Wallet desktop Zevrigo {{VERSI}} untuk Windows (x64), dibangun GitHub Actions dari tag `{{TAG}}` (commit `{{COMMIT}}`)
+Wallet desktop Zevrigo Testnet {{VERSI}} untuk Windows (x64), dibangun GitHub Actions dari tag `{{TAG}}` (commit `{{COMMIT}}`)
 dengan Cargo.lock dan package-lock.json tetap, dan crate inti dari repo `badakbesi/zevrigo` commit `{{INTI}}`.
 
-**Jaringan demo regtest untuk belajar.** Koin demo tidak bernilai, tidak bisa dijual, dan bisa hilang saat jaringan
+**Jaringan demo testnet untuk belajar.** Koin demo tidak bernilai, tidak bisa dijual, dan bisa hilang saat jaringan
 di-reset. Ini bukan penawaran investasi.
 
 | Berkas | SHA-256 |
@@ -12,8 +12,8 @@ Periksa unduhan di PowerShell: `Get-FileHash .\{{BERKAS}} -Algorithm SHA256`. Ha
 dengan `SHA256SUMS.txt`.
 
 - **Belum ditandatangani.** Windows SmartScreen menampilkan peringatan ("Windows protected your PC"); pilih "More info"
-  lalu "Run anyway" hanya jika SHA-256 cocok. Lihat [Code signing policy](https://github.com/badakbesi/zevrigo-wallet/blob/main/docs/code-signing-policy.md).
-- **Privasi:** untuk regtest, wallet memakai gerbang demo publik `https://demo-gerbang-rpc.zevrigo.online`, yang bisa melihat
+  lalu "Run anyway" hanya jika SHA-256 cocok. Lihat [Code signing policy](https://github.com/badakbesi/zevrigo-wallet-testnet/blob/main/docs/code-signing-policy.md).
+- **Privasi:** untuk testnet, wallet memakai gerbang resmi publik `https://testnet-gerbang-rpc.zevrigo.online`, yang bisa melihat
   alamat yang dicek wallet. Frasa, password, dan kunci rahasia tidak pernah dikirim. Ganti dengan node sendiri di
   Pengaturan. Teks lengkap tampil saat instalasi.
 - Butuh Microsoft Edge WebView2 (sudah ada di Windows 10 dan 11 yang diperbarui).
